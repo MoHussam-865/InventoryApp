@@ -145,4 +145,87 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get validationNonNegative => 'يجب أن يكون 0 أو أكثر.';
+
+  @override
+  String get currencySymbol => 'ر.س';
+
+  @override
+  String get posSearchHint => 'ابحث عن منتجات...';
+
+  @override
+  String get posCartTitle => 'العربة';
+
+  @override
+  String get posCartEmpty => 'العربة فارغة. أضف منتجات للبدء.';
+
+  @override
+  String get posClientNameLabel => 'اسم العميل';
+
+  @override
+  String get posClientNameHint => 'اختياري';
+
+  @override
+  String get posCheckout => 'إتمام البيع';
+
+  @override
+  String get posTotalLabel => 'المجموع';
+
+  @override
+  String get posAddToCart => 'أضف للعربة';
+
+  @override
+  String get posOutOfStock => 'نفد المخزون';
+
+  @override
+  String get posNoProductsFound => 'لا توجد منتجات.';
+
+  @override
+  String get posCheckoutSuccess => 'تم إنشاء الفاتورة بنجاح.';
+
+  @override
+  String get invoicesEmpty => 'لا توجد فواتير بعد.';
+
+  @override
+  String get invoiceNumberLabel => 'فاتورة';
+
+  @override
+  String get invoiceClientLabel => 'العميل';
+
+  @override
+  String get invoiceAnonymousClient => 'عميل عابر';
+
+  @override
+  String get invoiceDateLabel => 'التاريخ';
+
+  @override
+  String get invoiceItemsTitle => 'البنود';
+
+  @override
+  String get invoiceProductLabel => 'المنتج';
+
+  @override
+  String get invoiceQuantityLabel => 'الكمية';
+
+  @override
+  String get invoiceUnitPriceLabel => 'سعر الوحدة';
+
+  @override
+  String get invoiceSubtotalLabel => 'المجموع الجزئي';
+
+  @override
+  String get invoiceTotalLabel => 'الإجمالي';
+
+  @override
+  String get invoicePrint => 'طباعة / معاينة';
+
+  @override
+  String get invoiceSavePdf => 'حفظ كـ PDF';
+
+  @override
+  String get invoiceNoSelection => 'اختر فاتورة لعرض التفاصيل.';
+
+  @override
+  String invoiceItemCount(int count) {
+    return '$count بنود';
+  }
 }

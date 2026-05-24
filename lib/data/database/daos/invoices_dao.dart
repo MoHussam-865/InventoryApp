@@ -19,7 +19,11 @@ class InvoicesDao extends DatabaseAccessor<AppDatabase>
 
   /// Reactive stream of all invoices, newest first.
   Stream<List<Invoice>> watchAll() =>
-      (select(invoices)..orderBy([(i) => OrderingTerm.desc(i.date)])).watch();
+      (select(invoices)
+        ..orderBy([
+          (i) => OrderingTerm.desc(i.date),
+          (i) => OrderingTerm.desc(i.id),
+        ])).watch();
 
   /// Returns a single invoice by [id], or null if not found.
   Future<Invoice?> findById(int id) =>

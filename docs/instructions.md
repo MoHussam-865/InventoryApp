@@ -45,3 +45,9 @@ Before you declare a task finished and provide the Git commit message, you MUST 
 * **Missing Imports:** Double-check that all newly created widgets, models, or packages are properly imported in the files that use them.
 * **Syntax & Types:** Ensure there are no dangling brackets, unresolved references, or type mismatches (especially between Riverpod providers and UI consumers).
 * **Static Analysis:** If you have terminal execution capabilities, run `flutter analyze` to confirm there are no static errors. If you do not have terminal access, perform a rigorous mental trace of the code to guarantee it compiles cleanly.
+
+## 9. Project Structure Maintenance (MANDATORY)
+To maintain a pristine repository architecture, you MUST create or update a root file named `project_structure.md` whenever you introduce new folders or files.
+* **Visual Tree:** Maintain a clean visual directory tree mapping out the `lib/` structure (and `test/` structure where applicable).
+* **File Brief Notes:** For every single file listed in the tree, you must include a brief, one-sentence note explaining its precise purpose and responsibility within the MVVM architecture.
+* **Keep it Sync:** This file must be updated in tandem with your code changes *before* delivering the final task summary.

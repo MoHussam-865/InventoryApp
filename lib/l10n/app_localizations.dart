@@ -361,6 +361,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Must be 0 or more.'**
   String get validationNonNegative;
+
+  /// Currency symbol used throughout the app for price display
+  ///
+  /// In en, this message translates to:
+  /// **'\$'**
+  String get currencySymbol;
+
+  /// Placeholder text for the POS product search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search products...'**
+  String get posSearchHint;
+
+  /// Title for the cart panel on the POS screen
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get posCartTitle;
+
+  /// Empty state message for the POS cart
+  ///
+  /// In en, this message translates to:
+  /// **'Cart is empty. Add products to begin.'**
+  String get posCartEmpty;
+
+  /// Label for the client name field in the POS
+  ///
+  /// In en, this message translates to:
+  /// **'Client Name'**
+  String get posClientNameLabel;
+
+  /// Hint for the optional client name field
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get posClientNameHint;
+
+  /// Button to submit the cart as an invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get posCheckout;
+
+  /// Label for the cart total amount
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get posTotalLabel;
+
+  /// Tooltip to add a product to the cart
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Cart'**
+  String get posAddToCart;
+
+  /// Badge shown on products with zero stock
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Stock'**
+  String get posOutOfStock;
+
+  /// Empty state when POS product search returns nothing
+  ///
+  /// In en, this message translates to:
+  /// **'No products found.'**
+  String get posNoProductsFound;
+
+  /// Success message after a POS checkout
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice created successfully.'**
+  String get posCheckoutSuccess;
+
+  /// Empty state message for the invoices list
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices yet.'**
+  String get invoicesEmpty;
+
+  /// Label prefix before the invoice ID number
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get invoiceNumberLabel;
+
+  /// Label for the client name field in invoice details
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get invoiceClientLabel;
+
+  /// Placeholder name when no client name was given
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in Customer'**
+  String get invoiceAnonymousClient;
+
+  /// Label for the invoice date field
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get invoiceDateLabel;
+
+  /// Section title for the line items table in an invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get invoiceItemsTitle;
+
+  /// Column header for the product name in the invoice items table
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get invoiceProductLabel;
+
+  /// Column header for the quantity in the invoice items table
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get invoiceQuantityLabel;
+
+  /// Column header for the unit price in the invoice items table
+  ///
+  /// In en, this message translates to:
+  /// **'Unit Price'**
+  String get invoiceUnitPriceLabel;
+
+  /// Column header for the line item subtotal
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get invoiceSubtotalLabel;
+
+  /// Label for the invoice grand total
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get invoiceTotalLabel;
+
+  /// Button to open the print preview dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Print / Preview'**
+  String get invoicePrint;
+
+  /// Button to save the invoice as a PDF file
+  ///
+  /// In en, this message translates to:
+  /// **'Save as PDF'**
+  String get invoiceSavePdf;
+
+  /// Placeholder shown when no invoice is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Select an invoice to view details.'**
+  String get invoiceNoSelection;
+
+  /// Number of line items in an invoice
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String invoiceItemCount(int count);
 }
 
 class _AppLocalizationsDelegate

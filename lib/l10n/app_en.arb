@@ -155,5 +155,89 @@
   "@validationPositiveNumber": { "description": "Validation error when a number must be positive" },
 
   "validationNonNegative": "Must be 0 or more.",
-  "@validationNonNegative": { "description": "Validation error when a number must be non-negative" }
+  "@validationNonNegative": { "description": "Validation error when a number must be non-negative" },
+
+  "currencySymbol": "$",
+  "@currencySymbol": { "description": "Currency symbol used throughout the app for price display" },
+
+  "posSearchHint": "Search products...",
+  "@posSearchHint": { "description": "Placeholder text for the POS product search field" },
+
+  "posCartTitle": "Cart",
+  "@posCartTitle": { "description": "Title for the cart panel on the POS screen" },
+
+  "posCartEmpty": "Cart is empty. Add products to begin.",
+  "@posCartEmpty": { "description": "Empty state message for the POS cart" },
+
+  "posClientNameLabel": "Client Name",
+  "@posClientNameLabel": { "description": "Label for the client name field in the POS" },
+
+  "posClientNameHint": "Optional",
+  "@posClientNameHint": { "description": "Hint for the optional client name field" },
+
+  "posCheckout": "Checkout",
+  "@posCheckout": { "description": "Button to submit the cart as an invoice" },
+
+  "posTotalLabel": "Total",
+  "@posTotalLabel": { "description": "Label for the cart total amount" },
+
+  "posAddToCart": "Add to Cart",
+  "@posAddToCart": { "description": "Tooltip to add a product to the cart" },
+
+  "posOutOfStock": "Out of Stock",
+  "@posOutOfStock": { "description": "Badge shown on products with zero stock" },
+
+  "posNoProductsFound": "No products found.",
+  "@posNoProductsFound": { "description": "Empty state when POS product search returns nothing" },
+
+  "posCheckoutSuccess": "Invoice created successfully.",
+  "@posCheckoutSuccess": { "description": "Success message after a POS checkout" },
+
+  "invoicesEmpty": "No invoices yet.",
+  "@invoicesEmpty": { "description": "Empty state message for the invoices list" },
+
+  "invoiceNumberLabel": "Invoice",
+  "@invoiceNumberLabel": { "description": "Label prefix before the invoice ID number" },
+
+  "invoiceClientLabel": "Client",
+  "@invoiceClientLabel": { "description": "Label for the client name field in invoice details" },
+
+  "invoiceAnonymousClient": "Walk-in Customer",
+  "@invoiceAnonymousClient": { "description": "Placeholder name when no client name was given" },
+
+  "invoiceDateLabel": "Date",
+  "@invoiceDateLabel": { "description": "Label for the invoice date field" },
+
+  "invoiceItemsTitle": "Items",
+  "@invoiceItemsTitle": { "description": "Section title for the line items table in an invoice" },
+
+  "invoiceProductLabel": "Product",
+  "@invoiceProductLabel": { "description": "Column header for the product name in the invoice items table" },
+
+  "invoiceQuantityLabel": "Qty",
+  "@invoiceQuantityLabel": { "description": "Column header for the quantity in the invoice items table" },
+
+  "invoiceUnitPriceLabel": "Unit Price",
+  "@invoiceUnitPriceLabel": { "description": "Column header for the unit price in the invoice items table" },
+
+  "invoiceSubtotalLabel": "Subtotal",
+  "@invoiceSubtotalLabel": { "description": "Column header for the line item subtotal" },
+
+  "invoiceTotalLabel": "Total",
+  "@invoiceTotalLabel": { "description": "Label for the invoice grand total" },
+
+  "invoicePrint": "Print / Preview",
+  "@invoicePrint": { "description": "Button to open the print preview dialog" },
+
+  "invoiceSavePdf": "Save as PDF",
+  "@invoiceSavePdf": { "description": "Button to save the invoice as a PDF file" },
+
+  "invoiceNoSelection": "Select an invoice to view details.",
+  "@invoiceNoSelection": { "description": "Placeholder shown when no invoice is selected" },
+
+  "invoiceItemCount": "{count} items",
+  "@invoiceItemCount": {
+    "description": "Number of line items in an invoice",
+    "placeholders": { "count": { "type": "int" } }
+  }
 }

@@ -146,4 +146,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationNonNegative => 'Must be 0 or more.';
+
+  @override
+  String get currencySymbol => '\$';
+
+  @override
+  String get posSearchHint => 'Search products...';
+
+  @override
+  String get posCartTitle => 'Cart';
+
+  @override
+  String get posCartEmpty => 'Cart is empty. Add products to begin.';
+
+  @override
+  String get posClientNameLabel => 'Client Name';
+
+  @override
+  String get posClientNameHint => 'Optional';
+
+  @override
+  String get posCheckout => 'Checkout';
+
+  @override
+  String get posTotalLabel => 'Total';
+
+  @override
+  String get posAddToCart => 'Add to Cart';
+
+  @override
+  String get posOutOfStock => 'Out of Stock';
+
+  @override
+  String get posNoProductsFound => 'No products found.';
+
+  @override
+  String get posCheckoutSuccess => 'Invoice created successfully.';
+
+  @override
+  String get invoicesEmpty => 'No invoices yet.';
+
+  @override
+  String get invoiceNumberLabel => 'Invoice';
+
+  @override
+  String get invoiceClientLabel => 'Client';
+
+  @override
+  String get invoiceAnonymousClient => 'Walk-in Customer';
+
+  @override
+  String get invoiceDateLabel => 'Date';
+
+  @override
+  String get invoiceItemsTitle => 'Items';
+
+  @override
+  String get invoiceProductLabel => 'Product';
+
+  @override
+  String get invoiceQuantityLabel => 'Qty';
+
+  @override
+  String get invoiceUnitPriceLabel => 'Unit Price';
+
+  @override
+  String get invoiceSubtotalLabel => 'Subtotal';
+
+  @override
+  String get invoiceTotalLabel => 'Total';
+
+  @override
+  String get invoicePrint => 'Print / Preview';
+
+  @override
+  String get invoiceSavePdf => 'Save as PDF';
+
+  @override
+  String get invoiceNoSelection => 'Select an invoice to view details.';
+
+  @override
+  String invoiceItemCount(int count) {
+    return '$count items';
+  }
 }
