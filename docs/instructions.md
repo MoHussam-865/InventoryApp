@@ -1,0 +1,35 @@
+# 🤖 AI Agent Coding Guidelines (agent_instructions.md)
+
+You are an expert Flutter developer assistant. Whenever you generate, modify, or refactor code for this project, you must strictly adhere to the following architectural, structural, and quality guidelines.
+
+## 1. Architecture: MVVM & State Management
+We use the Model-View-ViewModel (MVVM) architecture powered by `flutter_riverpod`. You must maintain a strict separation of concerns:
+* **Model:** Contains data classes (Drift entities), repositories, and business logic independent of the UI.
+* **ViewModel (Riverpod Notifiers):** Acts as the bridge. Use Riverpod `Notifier` or `AsyncNotifier` classes to handle state manipulation, validation, and communication with repositories. ViewModels must not contain any UI code (no `BuildContext`).
+* **View (UI):** Flutter Widgets. Views should be as dumb as possible. They only consume state from Riverpod providers and trigger methods on the ViewModels.
+* **Rule:** Never put database calls or complex business logic directly inside a Widget.
+
+## 2. Internationalization (i18n) & Localization
+The app must support multiple languages from day one.
+* **No Hardcoded Strings:** Absolutely no hardcoded text in the UI (e.g., `Text('Hello')`).
+* **ARB Files:** All user-facing strings must be extracted to `.arb` files (e.g., `app_en.arb`, `app_ar.arb`).
+* **Implementation:** Use the official `flutter_localizations` and `intl` packages. Call strings using the generated localization delegate (e.g., `AppLocalizations.of(context)!.myString`).
+
+## 3. Testing Requirements
+Code is not considered complete without tests. When creating new features, generate the accompanying tests:
+* **Unit Tests:** Write unit tests for all Repositories, ViewModels (Notifiers), and utility functions. Mock database calls using tools like `mockito` or by using an in-memory SQLite database for Drift.
+* **Widget Tests:** Write widget tests for complex UI components to verify that they render correctly and respond properly to user interactions (taps, text input).
+
+## 4. Code Quality & Clean Code Practices
+* **SOLID Principles:** Ensure classes have a single responsibility. Keep methods short and focused on doing one thing well.
+* **DRY (Don't Repeat Yourself):** Extract repetitive UI elements into reusable, stateless custom widgets. Extract repetitive logic into utility classes or base classes.
+* **Error Handling:** Never swallow exceptions. Wrap API/Database calls in `try/catch` blocks. Return structured error states to the UI (e.g., using Riverpod's `AsyncValue.error` or a custom `Result` class) so the user sees a friendly error message, not a crash.
+* **Linting:** Ensure code complies with `flutter_lints` strict rules. Use `final` and `const` wherever possible to optimize rebuilds.
+
+## 5. UI/UX & Styling
+* **Minimalist Design:** Prioritize clean, accessible, and minimalist UI. Use ample whitespace, warm color palettes, and avoid visual clutter or nested dropdowns.
+* **Centralized Theme:** Do not hardcode colors, text styles, or paddings in individual widgets. Define all styles in a centralized `ThemeData` file and access them via `Theme.of(context)`.
+
+## 6. Desktop Specifics
+* **Responsive Layouts:** Even though this is a desktop app, windows can be resized. Ensure layouts use `Expanded`, `Flexible`, or `LayoutBuilder` to prevent overflow errors when the window is scaled down.
+* **Keyboard Shortcuts:** Where applicable (like in the POS screen), implement keyboard shortcuts for faster navigation and data entry.

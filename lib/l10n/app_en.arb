@@ -1,0 +1,48 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Inventory & Invoice Manager",
+  "@appTitle": {
+    "description": "Application title shown in the window title bar"
+  },
+
+  "navInventory": "Inventory",
+  "@navInventory": {
+    "description": "Navigation label for the inventory management screen"
+  },
+
+  "navPos": "Point of Sale",
+  "@navPos": {
+    "description": "Navigation label for the point-of-sale screen"
+  },
+
+  "navInvoices": "Invoices",
+  "@navInvoices": {
+    "description": "Navigation label for the invoices history screen"
+  },
+
+  "errorUnexpected": "An unexpected error occurred. Please try again.",
+  "@errorUnexpected": {
+    "description": "Generic error message shown when an unhandled exception occurs"
+  },
+
+  "errorDatabase": "A database error occurred. Please restart the app.",
+  "@errorDatabase": {
+    "description": "Error message shown when a database operation fails"
+  },
+
+  "errorInsufficientStock": "Insufficient stock for one or more items.",
+  "@errorInsufficientStock": {
+    "description": "Error shown when checkout is blocked due to low stock"
+  },
+
+  "errorNotFound": "The requested record was not found.",
+  "@errorNotFound": {
+    "description": "Error shown when a queried record does not exist"
+  },
+
+  "actionRetry": "Retry",
+  "@actionRetry": {
+    "description": "Label for a retry button after an error"
+  }
+}
