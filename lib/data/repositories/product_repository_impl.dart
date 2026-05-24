@@ -46,8 +46,8 @@ final class ProductRepositoryImpl implements IProductRepository {
       return await _productsDao.insertOne(
         ProductsCompanion.insert(
           name: name.trim(),
-          price: price,
-          stockQuantity: stockQuantity,
+          price: Value(price),
+          stockQuantity: Value(stockQuantity),
           categoryId: Value(categoryId),
         ),
       );

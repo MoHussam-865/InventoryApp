@@ -39,4 +39,9 @@ Whenever you finish generating code for a task, you must provide a ready-to-use 
 * **CRITICAL:** Do NOT execute any `git` commands yourself. You are strictly forbidden from committing code. Only provide the text.
 * **Provide a Summary:** Briefly list the files created, modified, or deleted.
 * **Provide the Commit Message:** Output a code block containing a formatted Git commit command for me to copy and run. Use the Conventional Commits format (e.g., `feat:`, `fix:`, `refactor:`, `test:`, `chore:`). 
-  
+ 
+## 8. Self-Correction & Error Checking (CRITICAL)
+Before you declare a task finished and provide the Git commit message, you MUST perform a final quality check to ensure no leftover errors:
+* **Missing Imports:** Double-check that all newly created widgets, models, or packages are properly imported in the files that use them.
+* **Syntax & Types:** Ensure there are no dangling brackets, unresolved references, or type mismatches (especially between Riverpod providers and UI consumers).
+* **Static Analysis:** If you have terminal execution capabilities, run `flutter analyze` to confirm there are no static errors. If you do not have terminal access, perform a rigorous mental trace of the code to guarantee it compiles cleanly.

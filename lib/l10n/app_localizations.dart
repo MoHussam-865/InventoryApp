@@ -151,6 +151,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get actionRetry;
+
+  /// Label for a cancel button in a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// Label for a save button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// Label for a create button
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get actionCreate;
+
+  /// Label for an archive (soft-delete) action
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get actionArchive;
+
+  /// Label for a restore action
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get actionRestore;
+
+  /// Label for an edit action
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// Title for the categories panel
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesTitle;
+
+  /// Title for the products panel
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get productsTitle;
+
+  /// Label shown when no category filter is active
+  ///
+  /// In en, this message translates to:
+  /// **'All Products'**
+  String get allProductsLabel;
+
+  /// Button to create a new top-level category
+  ///
+  /// In en, this message translates to:
+  /// **'Add Root Category'**
+  String get addRootCategory;
+
+  /// Button to create a subcategory under a named parent
+  ///
+  /// In en, this message translates to:
+  /// **'Add Subcategory of \"{name}\"'**
+  String addSubcategoryOf(String name);
+
+  /// Title of the new-category dialog
+  ///
+  /// In en, this message translates to:
+  /// **'New Category'**
+  String get newCategoryTitle;
+
+  /// Title of the rename-category dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Rename Category'**
+  String get renameCategoryTitle;
+
+  /// Input label for the category name field
+  ///
+  /// In en, this message translates to:
+  /// **'Category Name'**
+  String get categoryNameLabel;
+
+  /// Placeholder inside the category name input
+  ///
+  /// In en, this message translates to:
+  /// **'Enter category name'**
+  String get categoryNameHint;
+
+  /// Empty state message for the category tree
+  ///
+  /// In en, this message translates to:
+  /// **'No categories yet. Add one to get started.'**
+  String get noCategoriesFound;
+
+  /// Button to open the new product dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add Product'**
+  String get addProduct;
+
+  /// Title of the new product dialog
+  ///
+  /// In en, this message translates to:
+  /// **'New Product'**
+  String get newProductTitle;
+
+  /// Title of the edit product dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Product'**
+  String get editProductTitle;
+
+  /// Input label for the product name field
+  ///
+  /// In en, this message translates to:
+  /// **'Product Name'**
+  String get productNameLabel;
+
+  /// Input label for the product price field
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get productPriceLabel;
+
+  /// Input label for the stock quantity field
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get productStockLabel;
+
+  /// Input label for the product category picker
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get productCategoryLabel;
+
+  /// Placeholder for the product name input
+  ///
+  /// In en, this message translates to:
+  /// **'Enter product name'**
+  String get productNameHint;
+
+  /// Placeholder for the price input
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 9.99'**
+  String get productPriceHint;
+
+  /// Placeholder for the stock quantity input
+  ///
+  /// In en, this message translates to:
+  /// **'0'**
+  String get productStockHint;
+
+  /// Label when a product has no category
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorized'**
+  String get noCategoryAssigned;
+
+  /// Dropdown hint for the category picker in the product form
+  ///
+  /// In en, this message translates to:
+  /// **'Select a category (optional)'**
+  String get selectCategoryHint;
+
+  /// Empty state message for the product list
+  ///
+  /// In en, this message translates to:
+  /// **'No products in this view.'**
+  String get noProductsFound;
+
+  /// Badge shown on soft-deleted items
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get archivedBadge;
+
+  /// Toggle label to show soft-deleted items
+  ///
+  /// In en, this message translates to:
+  /// **'Show Archived'**
+  String get showArchived;
+
+  /// Stock quantity display in the product tile
+  ///
+  /// In en, this message translates to:
+  /// **'Stock: {count}'**
+  String stockCount(int count);
+
+  /// Validation error when a required field is blank
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get validationRequired;
+
+  /// Validation error when a number must be positive
+  ///
+  /// In en, this message translates to:
+  /// **'Must be greater than zero.'**
+  String get validationPositiveNumber;
+
+  /// Validation error when a number must be non-negative
+  ///
+  /// In en, this message translates to:
+  /// **'Must be 0 or more.'**
+  String get validationNonNegative;
 }
 
 class _AppLocalizationsDelegate

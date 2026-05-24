@@ -44,5 +44,116 @@
   "actionRetry": "Retry",
   "@actionRetry": {
     "description": "Label for a retry button after an error"
-  }
+  },
+
+  "actionCancel": "Cancel",
+  "@actionCancel": { "description": "Label for a cancel button in a dialog" },
+
+  "actionSave": "Save",
+  "@actionSave": { "description": "Label for a save button" },
+
+  "actionCreate": "Create",
+  "@actionCreate": { "description": "Label for a create button" },
+
+  "actionArchive": "Archive",
+  "@actionArchive": { "description": "Label for an archive (soft-delete) action" },
+
+  "actionRestore": "Restore",
+  "@actionRestore": { "description": "Label for a restore action" },
+
+  "actionEdit": "Edit",
+  "@actionEdit": { "description": "Label for an edit action" },
+
+  "categoriesTitle": "Categories",
+  "@categoriesTitle": { "description": "Title for the categories panel" },
+
+  "productsTitle": "Products",
+  "@productsTitle": { "description": "Title for the products panel" },
+
+  "allProductsLabel": "All Products",
+  "@allProductsLabel": { "description": "Label shown when no category filter is active" },
+
+  "addRootCategory": "Add Root Category",
+  "@addRootCategory": { "description": "Button to create a new top-level category" },
+
+  "addSubcategoryOf": "Add Subcategory of \"{name}\"",
+  "@addSubcategoryOf": {
+    "description": "Button to create a subcategory under a named parent",
+    "placeholders": { "name": { "type": "String" } }
+  },
+
+  "newCategoryTitle": "New Category",
+  "@newCategoryTitle": { "description": "Title of the new-category dialog" },
+
+  "renameCategoryTitle": "Rename Category",
+  "@renameCategoryTitle": { "description": "Title of the rename-category dialog" },
+
+  "categoryNameLabel": "Category Name",
+  "@categoryNameLabel": { "description": "Input label for the category name field" },
+
+  "categoryNameHint": "Enter category name",
+  "@categoryNameHint": { "description": "Placeholder inside the category name input" },
+
+  "noCategoriesFound": "No categories yet. Add one to get started.",
+  "@noCategoriesFound": { "description": "Empty state message for the category tree" },
+
+  "addProduct": "Add Product",
+  "@addProduct": { "description": "Button to open the new product dialog" },
+
+  "newProductTitle": "New Product",
+  "@newProductTitle": { "description": "Title of the new product dialog" },
+
+  "editProductTitle": "Edit Product",
+  "@editProductTitle": { "description": "Title of the edit product dialog" },
+
+  "productNameLabel": "Product Name",
+  "@productNameLabel": { "description": "Input label for the product name field" },
+
+  "productPriceLabel": "Price",
+  "@productPriceLabel": { "description": "Input label for the product price field" },
+
+  "productStockLabel": "Stock",
+  "@productStockLabel": { "description": "Input label for the stock quantity field" },
+
+  "productCategoryLabel": "Category",
+  "@productCategoryLabel": { "description": "Input label for the product category picker" },
+
+  "productNameHint": "Enter product name",
+  "@productNameHint": { "description": "Placeholder for the product name input" },
+
+  "productPriceHint": "e.g. 9.99",
+  "@productPriceHint": { "description": "Placeholder for the price input" },
+
+  "productStockHint": "0",
+  "@productStockHint": { "description": "Placeholder for the stock quantity input" },
+
+  "noCategoryAssigned": "Uncategorized",
+  "@noCategoryAssigned": { "description": "Label when a product has no category" },
+
+  "selectCategoryHint": "Select a category (optional)",
+  "@selectCategoryHint": { "description": "Dropdown hint for the category picker in the product form" },
+
+  "noProductsFound": "No products in this view.",
+  "@noProductsFound": { "description": "Empty state message for the product list" },
+
+  "archivedBadge": "Archived",
+  "@archivedBadge": { "description": "Badge shown on soft-deleted items" },
+
+  "showArchived": "Show Archived",
+  "@showArchived": { "description": "Toggle label to show soft-deleted items" },
+
+  "stockCount": "Stock: {count}",
+  "@stockCount": {
+    "description": "Stock quantity display in the product tile",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "validationRequired": "This field is required.",
+  "@validationRequired": { "description": "Validation error when a required field is blank" },
+
+  "validationPositiveNumber": "Must be greater than zero.",
+  "@validationPositiveNumber": { "description": "Validation error when a number must be positive" },
+
+  "validationNonNegative": "Must be 0 or more.",
+  "@validationNonNegative": { "description": "Validation error when a number must be non-negative" }
 }

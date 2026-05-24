@@ -36,4 +36,113 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionRetry => 'إعادة المحاولة';
+
+  @override
+  String get actionCancel => 'إلغاء';
+
+  @override
+  String get actionSave => 'حفظ';
+
+  @override
+  String get actionCreate => 'إنشاء';
+
+  @override
+  String get actionArchive => 'أرشفة';
+
+  @override
+  String get actionRestore => 'استعادة';
+
+  @override
+  String get actionEdit => 'تعديل';
+
+  @override
+  String get categoriesTitle => 'الفئات';
+
+  @override
+  String get productsTitle => 'المنتجات';
+
+  @override
+  String get allProductsLabel => 'جميع المنتجات';
+
+  @override
+  String get addRootCategory => 'إضافة فئة رئيسية';
+
+  @override
+  String addSubcategoryOf(String name) {
+    return 'إضافة فئة فرعية لـ \"$name\"';
+  }
+
+  @override
+  String get newCategoryTitle => 'فئة جديدة';
+
+  @override
+  String get renameCategoryTitle => 'إعادة تسمية الفئة';
+
+  @override
+  String get categoryNameLabel => 'اسم الفئة';
+
+  @override
+  String get categoryNameHint => 'أدخل اسم الفئة';
+
+  @override
+  String get noCategoriesFound => 'لا توجد فئات حتى الآن. أضف واحدة للبدء.';
+
+  @override
+  String get addProduct => 'إضافة منتج';
+
+  @override
+  String get newProductTitle => 'منتج جديد';
+
+  @override
+  String get editProductTitle => 'تعديل المنتج';
+
+  @override
+  String get productNameLabel => 'اسم المنتج';
+
+  @override
+  String get productPriceLabel => 'السعر';
+
+  @override
+  String get productStockLabel => 'المخزون';
+
+  @override
+  String get productCategoryLabel => 'الفئة';
+
+  @override
+  String get productNameHint => 'أدخل اسم المنتج';
+
+  @override
+  String get productPriceHint => 'مثال: 9.99';
+
+  @override
+  String get productStockHint => '0';
+
+  @override
+  String get noCategoryAssigned => 'غير مصنف';
+
+  @override
+  String get selectCategoryHint => 'اختر فئة (اختياري)';
+
+  @override
+  String get noProductsFound => 'لا توجد منتجات في هذا العرض.';
+
+  @override
+  String get archivedBadge => 'مؤرشف';
+
+  @override
+  String get showArchived => 'عرض المؤرشف';
+
+  @override
+  String stockCount(int count) {
+    return 'المخزون: $count';
+  }
+
+  @override
+  String get validationRequired => 'هذا الحقل مطلوب.';
+
+  @override
+  String get validationPositiveNumber => 'يجب أن يكون أكبر من الصفر.';
+
+  @override
+  String get validationNonNegative => 'يجب أن يكون 0 أو أكثر.';
 }

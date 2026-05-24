@@ -69,7 +69,8 @@ The app relies on a relational database structured into 4 main tables, utilizing
 1. Make sure you have the Flutter SDK installed with desktop support enabled.
 2. Clone this repository.
 
-git clone https://github.com/MoHussam-865/InventoryApp.git
+   ```bash
+   git clone https://github.com/MoHussam-865/InventoryApp.git
 
 3. Fetch the dependencies by running:
    ```bash

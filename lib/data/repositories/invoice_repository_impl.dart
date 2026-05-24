@@ -75,7 +75,7 @@ final class InvoiceRepositoryImpl implements IInvoiceRepository {
           InvoicesCompanion.insert(
             clientName: Value(clientName),
             date: DateTime.now(),
-            totalAmount: total,
+            totalAmount: Value(total),
           ),
         );
 
