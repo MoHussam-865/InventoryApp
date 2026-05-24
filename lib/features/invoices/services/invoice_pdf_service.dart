@@ -26,12 +26,23 @@ class InvoicePdfService {
     String locale = 'en',
     String currencySymbol = '\$',
     String anonymousClientLabel = 'Walk-in Customer',
+    String invoiceNumberLabel = 'Invoice',
+    String clientLabel = 'Client',
+    String dateLabel = 'Date',
+    String productLabel = 'Product',
+    String quantityLabel = 'Qty',
+    String unitPriceLabel = 'Unit Price',
+    String subtotalLabel = 'Subtotal',
+    String totalLabel = 'Total',
+    bool compress = true,
   }) async {
-    final doc = pw.Document();
+    final doc = pw.Document(compress: compress);
 
     final dateFormatter = DateFormat.yMMMd(locale);
-    final priceFormat =
-        NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: 2);
+    final priceFormat = NumberFormat.decimalPatternDigits(
+      locale: locale,
+      decimalDigits: 2,
+    );
 
     doc.addPage(
       pw.MultiPage(
@@ -43,15 +54,26 @@ class InvoicePdfService {
             appName: appName,
             dateFormatter: dateFormatter,
             anonymousClientLabel: anonymousClientLabel,
+            invoiceNumberLabel: invoiceNumberLabel,
+            clientLabel: clientLabel,
+            dateLabel: dateLabel,
           ),
           pw.SizedBox(height: 20),
-          _buildItemsTable(items: items, priceFormat: priceFormat,
-              currencySymbol: currencySymbol),
+          _buildItemsTable(
+            items: items,
+            priceFormat: priceFormat,
+            currencySymbol: currencySymbol,
+            productLabel: productLabel,
+            quantityLabel: quantityLabel,
+            unitPriceLabel: unitPriceLabel,
+            subtotalLabel: subtotalLabel,
+          ),
           pw.SizedBox(height: 16),
           _buildTotalRow(
             total: invoice.totalAmount,
             priceFormat: priceFormat,
             currencySymbol: currencySymbol,
+            totalLabel: totalLabel,
           ),
         ],
       ),
@@ -67,6 +89,9 @@ class InvoicePdfService {
     required String appName,
     required DateFormat dateFormatter,
     required String anonymousClientLabel,
+    required String invoiceNumberLabel,
+    required String clientLabel,
+    required String dateLabel,
   }) {
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -76,13 +101,10 @@ class InvoicePdfService {
           children: [
             pw.Text(
               appName,
-              style: pw.TextStyle(
-                fontSize: 18,
-                fontWeight: pw.FontWeight.bold,
-              ),
+              style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
             ),
             pw.Text(
-              'Invoice #${invoice.id}',
+              '$invoiceNumberLabel #${invoice.id}',
               style: const pw.TextStyle(fontSize: 14),
             ),
           ],
@@ -93,11 +115,11 @@ class InvoicePdfService {
           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
           children: [
             pw.Text(
-              'Client: ${invoice.clientName ?? anonymousClientLabel}',
+              '$clientLabel: ${invoice.clientName ?? anonymousClientLabel}',
               style: const pw.TextStyle(fontSize: 11),
             ),
             pw.Text(
-              'Date: ${dateFormatter.format(invoice.date)}',
+              '$dateLabel: ${dateFormatter.format(invoice.date)}',
               style: const pw.TextStyle(fontSize: 11),
             ),
           ],
@@ -110,9 +132,15 @@ class InvoicePdfService {
     required List<InvoiceItem> items,
     required NumberFormat priceFormat,
     required String currencySymbol,
+    required String productLabel,
+    required String quantityLabel,
+    required String unitPriceLabel,
+    required String subtotalLabel,
   }) {
-    final headerStyle =
-        pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10);
+    final headerStyle = pw.TextStyle(
+      fontWeight: pw.FontWeight.bold,
+      fontSize: 10,
+    );
     final cellStyle = pw.TextStyle(fontSize: 10);
 
     pw.Widget cell(String text, {pw.TextStyle? style, pw.Alignment? align}) =>
@@ -137,10 +165,18 @@ class InvoicePdfService {
         pw.TableRow(
           decoration: const pw.BoxDecoration(color: PdfColors.grey200),
           children: [
-            cell('Product', style: headerStyle),
-            cell('Qty', style: headerStyle, align: pw.Alignment.center),
-            cell('Unit Price', style: headerStyle, align: pw.Alignment.centerRight),
-            cell('Subtotal', style: headerStyle, align: pw.Alignment.centerRight),
+            cell(productLabel, style: headerStyle),
+            cell(quantityLabel, style: headerStyle, align: pw.Alignment.center),
+            cell(
+              unitPriceLabel,
+              style: headerStyle,
+              align: pw.Alignment.centerRight,
+            ),
+            cell(
+              subtotalLabel,
+              style: headerStyle,
+              align: pw.Alignment.centerRight,
+            ),
           ],
         ),
         // Data rows
@@ -168,23 +204,18 @@ class InvoicePdfService {
     required double total,
     required NumberFormat priceFormat,
     required String currencySymbol,
+    required String totalLabel,
   }) {
     return pw.Row(
       mainAxisAlignment: pw.MainAxisAlignment.end,
       children: [
         pw.Text(
-          'Total:  ',
-          style: pw.TextStyle(
-            fontWeight: pw.FontWeight.bold,
-            fontSize: 13,
-          ),
+          '$totalLabel:  ',
+          style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 13),
         ),
         pw.Text(
           '$currencySymbol${priceFormat.format(total)}',
-          style: pw.TextStyle(
-            fontWeight: pw.FontWeight.bold,
-            fontSize: 13,
-          ),
+          style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 13),
         ),
       ],
     );

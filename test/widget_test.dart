@@ -95,4 +95,3 @@ void main() {
     expect(rail.selectedIndex, 1);
   });
 }
-

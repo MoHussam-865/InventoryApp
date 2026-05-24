@@ -117,13 +117,22 @@ final class ProductRepositoryImpl implements IProductRepository {
     required int stockQuantity,
   }) {
     if (name.trim().isEmpty) {
-      throw const ValidationException('Product name cannot be empty.');
+      throw const ValidationException(
+        code: 'validationRequired',
+        message: 'Product name cannot be empty.',
+      );
     }
     if (price < 0) {
-      throw const ValidationException('Price cannot be negative.');
+      throw const ValidationException(
+        code: 'validationNonNegative',
+        message: 'Price cannot be negative.',
+      );
     }
     if (stockQuantity < 0) {
-      throw const ValidationException('Stock quantity cannot be negative.');
+      throw const ValidationException(
+        code: 'validationNonNegative',
+        message: 'Stock quantity cannot be negative.',
+      );
     }
   }
 }

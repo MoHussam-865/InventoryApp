@@ -147,6 +147,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get validationNonNegative => 'يجب أن يكون 0 أو أكثر.';
 
   @override
+  String get validationCategoryHasSubcategories =>
+      'لا يمكن أرشفة فئة تحتوي على فئات فرعية نشطة. قم بأرشفتها أو نقلها أولًا.';
+
+  @override
+  String get validationCategoryHasProducts =>
+      'لا يمكن أرشفة فئة تحتوي على منتجات نشطة. قم بأرشفتها أو نقلها أولًا.';
+
+  @override
+  String get validationCartNotEmpty => 'لا يمكن إتمام البيع بعربة فارغة.';
+
+  @override
   String get currencySymbol => 'ر.س';
 
   @override

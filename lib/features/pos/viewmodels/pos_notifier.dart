@@ -144,7 +144,8 @@ class PosNotifier extends Notifier<PosState> {
   /// Submits the current cart as an invoice.
   ///
   /// On success: clears the cart and sets [PosState.lastInvoiceId].
-  /// On failure: sets [PosState.error] with a human-readable message and
+  /// On failure: sets [PosState.error] with a stable error code (or fallback
+  ///             message for unknown exceptions) and
   ///             preserves the cart so the user can correct and retry.
   Future<void> checkout({String? clientName}) async {
     if (state.cartItems.isEmpty) return;
@@ -177,7 +178,7 @@ class PosNotifier extends Notifier<PosState> {
       // Success: clear cart, expose invoice id.
       state = PosState(lastInvoiceId: invoice.id);
     } on AppException catch (e) {
-      state = state.copyWith(isCheckingOut: false, error: e.message);
+      state = state.copyWith(isCheckingOut: false, error: e.code);
     } on Exception catch (e) {
       state = state.copyWith(isCheckingOut: false, error: e.toString());
     }

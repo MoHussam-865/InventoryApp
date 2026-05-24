@@ -24,8 +24,8 @@ class InvoiceDetailPanel extends ConsumerWidget {
         child: Text(
           l10n.invoiceNoSelection,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.outline,
-              ),
+            color: Theme.of(context).colorScheme.outline,
+          ),
         ),
       );
     }
@@ -43,10 +43,16 @@ class InvoiceDetailPanel extends ConsumerWidget {
     final itemsAsync = ref.watch(selectedInvoiceItemsProvider);
 
     return itemsAsync.when(
-      loading: () =>
-          const Center(child: CircularProgressIndicator.adaptive()),
+      loading: () => const Center(child: CircularProgressIndicator.adaptive()),
       error: (_, _) => Center(child: Text(l10n.errorDatabase)),
-      data: (items) => _DetailContent(invoice: invoice, items: items),
+      data: (items) => AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        child: _DetailContent(
+          key: ValueKey('invoice-detail-${invoice.id}-${items.length}'),
+          invoice: invoice,
+          items: items,
+        ),
+      ),
     );
   }
 }
@@ -54,7 +60,7 @@ class InvoiceDetailPanel extends ConsumerWidget {
 // ── Detail content ────────────────────────────────────────────────────────────
 
 class _DetailContent extends ConsumerWidget {
-  const _DetailContent({required this.invoice, required this.items});
+  const _DetailContent({super.key, required this.invoice, required this.items});
 
   final Invoice invoice;
   final List<InvoiceItem> items;
@@ -65,8 +71,10 @@ class _DetailContent extends ConsumerWidget {
     final locale = Localizations.localeOf(context).languageCode;
     final theme = Theme.of(context);
     final dateFormatter = DateFormat.yMMMd(locale);
-    final priceFormat =
-        NumberFormat.decimalPatternDigits(locale: locale, decimalDigits: 2);
+    final priceFormat = NumberFormat.decimalPatternDigits(
+      locale: locale,
+      decimalDigits: 2,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -82,8 +90,9 @@ class _DetailContent extends ConsumerWidget {
                 children: [
                   Text(
                     '${l10n.invoiceNumberLabel} #${invoice.id}',
-                    style: theme.textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.bold),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   // Action buttons
                   Row(
@@ -105,21 +114,21 @@ class _DetailContent extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              Row(
+              Wrap(
+                spacing: 10,
+                runSpacing: 6,
                 children: [
-                  _MetaChip(
-                    icon: Icons.person_outline,
-                    label: invoice.clientName ?? l10n.invoiceAnonymousClient,
+                  Text(
+                    '${l10n.invoiceClientLabel}: ${invoice.clientName ?? l10n.invoiceAnonymousClient}',
+                    style: theme.textTheme.bodySmall,
                   ),
-                  const SizedBox(width: 8),
-                  _MetaChip(
-                    icon: Icons.calendar_today_outlined,
-                    label: dateFormatter.format(invoice.date),
+                  Text(
+                    '${l10n.invoiceDateLabel}: ${dateFormatter.format(invoice.date)}',
+                    style: theme.textTheme.bodySmall,
                   ),
-                  const SizedBox(width: 8),
-                  _MetaChip(
-                    icon: Icons.receipt_long_outlined,
-                    label: l10n.invoiceItemCount(items.length),
+                  Text(
+                    l10n.invoiceItemCount(items.length),
+                    style: theme.textTheme.bodySmall,
                   ),
                 ],
               ),
@@ -133,51 +142,55 @@ class _DetailContent extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: Text(
             l10n.invoiceItemsTitle,
-            style: theme.textTheme.titleSmall
-                ?.copyWith(fontWeight: FontWeight.bold),
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Table(
-              columnWidths: const {
-                0: FlexColumnWidth(4),
-                1: FixedColumnWidth(60),
-                2: FixedColumnWidth(100),
-                3: FixedColumnWidth(100),
-              },
-              children: [
-                // Header
-                TableRow(
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest,
-                  ),
-                  children: [
-                    _th(l10n.invoiceProductLabel, theme),
-                    _th(l10n.invoiceQuantityLabel, theme),
-                    _th(l10n.invoiceUnitPriceLabel, theme),
-                    _th(l10n.invoiceSubtotalLabel, theme),
-                  ],
-                ),
-                // Data rows
-                ...items.map(
-                  (item) => TableRow(
+          child: Scrollbar(
+            thumbVisibility: true,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Table(
+                columnWidths: const {
+                  0: FlexColumnWidth(4),
+                  1: FixedColumnWidth(60),
+                  2: FixedColumnWidth(100),
+                  3: FixedColumnWidth(100),
+                },
+                children: [
+                  // Header
+                  TableRow(
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerHighest,
+                    ),
                     children: [
-                      _td(item.productName, theme),
-                      _td('${item.quantity}', theme),
-                      _td(
-                        '${l10n.currencySymbol}${priceFormat.format(item.unitPrice)}',
-                        theme,
-                      ),
-                      _td(
-                        '${l10n.currencySymbol}${priceFormat.format(item.subTotal)}',
-                        theme,
-                      ),
+                      _th(l10n.invoiceProductLabel, theme),
+                      _th(l10n.invoiceQuantityLabel, theme),
+                      _th(l10n.invoiceUnitPriceLabel, theme),
+                      _th(l10n.invoiceSubtotalLabel, theme),
                     ],
                   ),
-                ),
-              ],
+                  // Data rows
+                  ...items.map(
+                    (item) => TableRow(
+                      children: [
+                        _td(item.productName, theme),
+                        _td('${item.quantity}', theme),
+                        _td(
+                          '${l10n.currencySymbol}${priceFormat.format(item.unitPrice)}',
+                          theme,
+                        ),
+                        _td(
+                          '${l10n.currencySymbol}${priceFormat.format(item.subTotal)}',
+                          theme,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -210,18 +223,17 @@ class _DetailContent extends ConsumerWidget {
   // ── Table cell helpers ────────────────────────────────────────────────────
 
   Widget _th(String text, ThemeData theme) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        child: Text(
-          text,
-          style: theme.textTheme.labelSmall
-              ?.copyWith(fontWeight: FontWeight.bold),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+    child: Text(
+      text,
+      style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
+    ),
+  );
 
   Widget _td(String text, ThemeData theme) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        child: Text(text, style: theme.textTheme.bodySmall),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+    child: Text(text, style: theme.textTheme.bodySmall),
+  );
 
   // ── PDF actions ───────────────────────────────────────────────────────────
 
@@ -240,6 +252,14 @@ class _DetailContent extends ConsumerWidget {
         locale: locale,
         currencySymbol: l10n.currencySymbol,
         anonymousClientLabel: l10n.invoiceAnonymousClient,
+        invoiceNumberLabel: l10n.invoiceNumberLabel,
+        clientLabel: l10n.invoiceClientLabel,
+        dateLabel: l10n.invoiceDateLabel,
+        productLabel: l10n.invoiceProductLabel,
+        quantityLabel: l10n.invoiceQuantityLabel,
+        unitPriceLabel: l10n.invoiceUnitPriceLabel,
+        subtotalLabel: l10n.invoiceSubtotalLabel,
+        totalLabel: l10n.invoiceTotalLabel,
       ),
     );
   }
@@ -258,43 +278,18 @@ class _DetailContent extends ConsumerWidget {
       locale: locale,
       currencySymbol: l10n.currencySymbol,
       anonymousClientLabel: l10n.invoiceAnonymousClient,
+      invoiceNumberLabel: l10n.invoiceNumberLabel,
+      clientLabel: l10n.invoiceClientLabel,
+      dateLabel: l10n.invoiceDateLabel,
+      productLabel: l10n.invoiceProductLabel,
+      quantityLabel: l10n.invoiceQuantityLabel,
+      unitPriceLabel: l10n.invoiceUnitPriceLabel,
+      subtotalLabel: l10n.invoiceSubtotalLabel,
+      totalLabel: l10n.invoiceTotalLabel,
     );
     await Printing.sharePdf(
       bytes: bytes,
       filename: 'invoice_${invoice.id}.pdf',
-    );
-  }
-}
-
-// ── Meta chip ─────────────────────────────────────────────────────────────────
-
-class _MetaChip extends StatelessWidget {
-  const _MetaChip({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: theme.colorScheme.onSurfaceVariant),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: theme.textTheme.labelSmall
-                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-          ),
-        ],
-      ),
     );
   }
 }

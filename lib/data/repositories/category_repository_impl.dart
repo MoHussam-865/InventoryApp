@@ -34,7 +34,10 @@ final class CategoryRepositoryImpl implements ICategoryRepository {
   Future<int> create({required String name, int? parentId}) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty) {
-      throw const ValidationException('Category name cannot be empty.');
+      throw const ValidationException(
+        code: 'validationRequired',
+        message: 'Category name cannot be empty.',
+      );
     }
     try {
       return await _categoriesDao.insertOne(
@@ -51,7 +54,10 @@ final class CategoryRepositoryImpl implements ICategoryRepository {
   Future<void> rename(int id, {required String name}) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty) {
-      throw const ValidationException('Category name cannot be empty.');
+      throw const ValidationException(
+        code: 'validationRequired',
+        message: 'Category name cannot be empty.',
+      );
     }
     final existing = await _categoriesDao.findById(id);
     if (existing == null) throw const NotFoundException();
@@ -71,15 +77,19 @@ final class CategoryRepositoryImpl implements ICategoryRepository {
     final activeSubcategories = await _categoriesDao.countActiveChildren(id);
     if (activeSubcategories > 0) {
       throw const ValidationException(
-        'Cannot archive a category that has active subcategories. '
-        'Archive or move them first.',
+        code: 'validationCategoryHasSubcategories',
+        message:
+            'Cannot archive a category that has active subcategories. '
+            'Archive or move them first.',
       );
     }
     final activeProducts = await _productsDao.countActiveByCategory(id);
     if (activeProducts > 0) {
       throw const ValidationException(
-        'Cannot archive a category that has active products. '
-        'Archive or move them first.',
+        code: 'validationCategoryHasProducts',
+        message:
+            'Cannot archive a category that has active products. '
+            'Archive or move them first.',
       );
     }
     try {

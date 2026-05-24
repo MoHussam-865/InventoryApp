@@ -38,7 +38,10 @@ final class InvoiceRepositoryImpl implements IInvoiceRepository {
     required List<NewInvoiceItem> items,
   }) async {
     if (items.isEmpty) {
-      throw const ValidationException('Cannot checkout with an empty cart.');
+      throw const ValidationException(
+        code: 'validationCartNotEmpty',
+        message: 'Cannot checkout with an empty cart.',
+      );
     }
 
     try {

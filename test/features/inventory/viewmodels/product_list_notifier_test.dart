@@ -128,8 +128,12 @@ void main() {
     test('throws NotFoundException for non-existent product id', () async {
       final notifier = container.read(productListNotifierProvider.notifier);
       await expectLater(
-        () =>
-            notifier.updateProduct(id: 9999, name: 'Ghost', price: 1.0, stockQuantity: 0),
+        () => notifier.updateProduct(
+          id: 9999,
+          name: 'Ghost',
+          price: 1.0,
+          stockQuantity: 0,
+        ),
         throwsA(isA<NotFoundException>()),
       );
     });

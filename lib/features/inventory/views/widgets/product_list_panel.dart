@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:inventory_app/core/error/app_exception.dart';
+import 'package:inventory_app/core/error/app_exception_localization.dart';
 import 'package:inventory_app/data/database/app_database.dart';
 import 'package:inventory_app/features/inventory/viewmodels/category_list_notifier.dart';
 import 'package:inventory_app/features/inventory/viewmodels/product_list_notifier.dart';
@@ -46,30 +47,42 @@ class ProductListPanel extends ConsumerWidget {
         ),
         const Divider(height: 1),
         Expanded(
-          child: productsAsync.when(
-            loading: () =>
-                const Center(child: CircularProgressIndicator.adaptive()),
-            error: (err, _) => _ErrorState(
-              message: err is DatabaseException
-                  ? l10n.errorDatabase
-                  : l10n.errorUnexpected,
-              onRetry: () => ref.invalidate(productListNotifierProvider),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 220),
+            child: productsAsync.when(
+              loading: () => const Center(
+                key: ValueKey('products-loading'),
+                child: CircularProgressIndicator.adaptive(),
+              ),
+              error: (err, _) => _ErrorState(
+                key: const ValueKey('products-error'),
+                message: err is DatabaseException
+                    ? l10n.errorDatabase
+                    : l10n.errorUnexpected,
+                onRetry: () => ref.invalidate(productListNotifierProvider),
+              ),
+              data: (products) {
+                if (products.isEmpty) {
+                  return _EmptyState(
+                    key: const ValueKey('products-empty'),
+                    message: l10n.noProductsFound,
+                  );
+                }
+                return Scrollbar(
+                  thumbVisibility: true,
+                  child: ListView.separated(
+                    key: ValueKey(
+                      'products-list-${products.length}-$showArchived-$selectedCategoryId',
+                    ),
+                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+                    itemCount: products.length,
+                    separatorBuilder: (_, index) => const Divider(height: 1),
+                    itemBuilder: (_, index) =>
+                        _ProductRow(product: products[index]),
+                  ),
+                );
+              },
             ),
-            data: (products) {
-              if (products.isEmpty) {
-                return _EmptyState(message: l10n.noProductsFound);
-              }
-              return ListView.separated(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 8,
-                  horizontal: 12,
-                ),
-                itemCount: products.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 6),
-                itemBuilder: (_, index) =>
-                    _ProductTile(product: products[index]),
-              );
-            },
           ),
         ),
       ],
@@ -133,94 +146,86 @@ class _PanelHeader extends StatelessWidget {
   }
 }
 
-class _ProductTile extends ConsumerWidget {
-  const _ProductTile({required this.product});
+class _ProductRow extends ConsumerStatefulWidget {
+  const _ProductRow({required this.product});
 
   final Product product;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_ProductRow> createState() => _ProductRowState();
+}
+
+class _ProductRowState extends ConsumerState<_ProductRow> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
-    final isArchived = !product.isActive;
+    final isArchived = !widget.product.isActive;
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 140),
+        curve: Curves.easeOut,
+        color: _isHovered
+            ? colorScheme.onSurface.withValues(alpha: 0.03)
+            : Colors.transparent,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
         child: Row(
           children: [
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          product.name,
-                          style: Theme.of(context).textTheme.bodyLarge
-                              ?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: isArchived
-                                    ? colorScheme.onSurface.withAlpha(100)
-                                    : null,
-                                fontStyle: isArchived ? FontStyle.italic : null,
-                              ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (isArchived) ...[
-                        const SizedBox(width: 8),
-                        _ArchivedChip(),
-                      ],
-                    ],
+                  Text(
+                    widget.product.name,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: isArchived
+                          ? colorScheme.onSurface.withValues(alpha: 0.55)
+                          : null,
+                      fontStyle: isArchived ? FontStyle.italic : null,
+                    ),
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 4),
-                  Row(
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 14,
+                    runSpacing: 4,
                     children: [
                       Text(
-                        product.price.toStringAsFixed(2),
+                        '${l10n.currencySymbol}${widget.product.price.toStringAsFixed(2)}',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: colorScheme.primary,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(width: 16),
                       Text(
-                        l10n.stockCount(product.stockQuantity),
+                        l10n.stockCount(widget.product.stockQuantity),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: product.stockQuantity > 0
+                          color: widget.product.stockQuantity > 0
                               ? colorScheme.onSurfaceVariant
                               : colorScheme.error,
                         ),
                       ),
+                      if (isArchived)
+                        Text(
+                          l10n.archivedBadge,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: colorScheme.outline,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
                     ],
                   ),
                 ],
               ),
             ),
-            _ProductActions(product: product),
+            _ProductActions(product: widget.product),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ArchivedChip extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Text(
-        l10n.archivedBadge,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: Theme.of(context).colorScheme.onErrorContainer,
         ),
       ),
     );
@@ -284,7 +289,9 @@ class _ProductActions extends ConsumerWidget {
           .read(productListNotifierProvider.notifier)
           .softDelete(product.id);
     } on AppException catch (e) {
-      if (context.mounted) _showError(context, e.message);
+      if (context.mounted) {
+        _showError(context, localizeAppException(e, l10n));
+      }
     }
   }
 
@@ -296,7 +303,9 @@ class _ProductActions extends ConsumerWidget {
     try {
       await ref.read(productListNotifierProvider.notifier).restore(product.id);
     } on AppException catch (e) {
-      if (context.mounted) _showError(context, e.message);
+      if (context.mounted) {
+        _showError(context, localizeAppException(e, l10n));
+      }
     }
   }
 
@@ -308,7 +317,7 @@ class _ProductActions extends ConsumerWidget {
 }
 
 class _EmptyState extends StatelessWidget {
-  const _EmptyState({required this.message});
+  const _EmptyState({super.key, required this.message});
   final String message;
 
   @override
@@ -329,7 +338,7 @@ class _EmptyState extends StatelessWidget {
 }
 
 class _ErrorState extends StatelessWidget {
-  const _ErrorState({required this.message, required this.onRetry});
+  const _ErrorState({super.key, required this.message, required this.onRetry});
   final String message;
   final VoidCallback onRetry;
 

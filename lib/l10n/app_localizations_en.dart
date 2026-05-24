@@ -148,6 +148,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationNonNegative => 'Must be 0 or more.';
 
   @override
+  String get validationCategoryHasSubcategories =>
+      'Cannot archive a category that has active subcategories. Archive or move them first.';
+
+  @override
+  String get validationCategoryHasProducts =>
+      'Cannot archive a category that has active products. Archive or move them first.';
+
+  @override
+  String get validationCartNotEmpty => 'Cannot checkout with an empty cart.';
+
+  @override
   String get currencySymbol => '\$';
 
   @override

@@ -157,6 +157,21 @@
   "validationNonNegative": "Must be 0 or more.",
   "@validationNonNegative": { "description": "Validation error when a number must be non-negative" },
 
+  "validationCategoryHasSubcategories": "Cannot archive a category that has active subcategories. Archive or move them first.",
+  "@validationCategoryHasSubcategories": {
+    "description": "Validation error when archiving a category that still has active child categories"
+  },
+
+  "validationCategoryHasProducts": "Cannot archive a category that has active products. Archive or move them first.",
+  "@validationCategoryHasProducts": {
+    "description": "Validation error when archiving a category that still has active products"
+  },
+
+  "validationCartNotEmpty": "Cannot checkout with an empty cart.",
+  "@validationCartNotEmpty": {
+    "description": "Validation error shown when checkout is attempted with no cart items"
+  },
+
   "currencySymbol": "$",
   "@currencySymbol": { "description": "Currency symbol used throughout the app for price display" },
 

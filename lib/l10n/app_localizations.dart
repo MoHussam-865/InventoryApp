@@ -362,6 +362,24 @@ abstract class AppLocalizations {
   /// **'Must be 0 or more.'**
   String get validationNonNegative;
 
+  /// Validation error when archiving a category that still has active child categories
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot archive a category that has active subcategories. Archive or move them first.'**
+  String get validationCategoryHasSubcategories;
+
+  /// Validation error when archiving a category that still has active products
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot archive a category that has active products. Archive or move them first.'**
+  String get validationCategoryHasProducts;
+
+  /// Validation error shown when checkout is attempted with no cart items
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot checkout with an empty cart.'**
+  String get validationCartNotEmpty;
+
   /// Currency symbol used throughout the app for price display
   ///
   /// In en, this message translates to:

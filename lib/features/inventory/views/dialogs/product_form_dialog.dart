@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:inventory_app/core/error/app_exception.dart';
+import 'package:inventory_app/core/error/app_exception_localization.dart';
 import 'package:inventory_app/data/database/app_database.dart';
 import 'package:inventory_app/features/inventory/viewmodels/category_list_notifier.dart';
 import 'package:inventory_app/features/inventory/viewmodels/product_list_notifier.dart';
@@ -75,6 +76,11 @@ class _ProductFormDialogState extends ConsumerState<ProductFormDialog> {
     final categoriesAsync = ref.watch(categoryListNotifierProvider);
     final categories =
         categoriesAsync.valueOrNull?.where((c) => c.isActive).toList() ?? [];
+    final availableCategoryIds = categories.map((c) => c.id).toSet();
+    final dropdownInitialValue =
+        availableCategoryIds.contains(_selectedCategoryId)
+        ? _selectedCategoryId
+        : null;
 
     return AlertDialog(
       title: Text(title),
@@ -151,7 +157,8 @@ class _ProductFormDialogState extends ConsumerState<ProductFormDialog> {
               const SizedBox(height: 12),
               // Category picker
               DropdownButtonFormField<int?>(
-                initialValue: _selectedCategoryId,
+                initialValue: dropdownInitialValue,
+                isExpanded: true,
                 decoration: InputDecoration(
                   labelText: l10n.productCategoryLabel,
                   hintText: l10n.selectCategoryHint,
@@ -233,17 +240,17 @@ class _ProductFormDialogState extends ConsumerState<ProductFormDialog> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(e.message),
+            content: Text(localizeAppException(e, l10n)),
             behavior: SnackBarBehavior.floating,
           ),
         );
       }
-    } on AppException catch (_) {
+    } on AppException catch (e) {
       setState(() => _isBusy = false);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.errorDatabase),
+            content: Text(localizeAppException(e, l10n)),
             behavior: SnackBarBehavior.floating,
           ),
         );

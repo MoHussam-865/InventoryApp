@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:inventory_app/core/error/app_exception.dart';
+import 'package:inventory_app/core/error/app_exception_localization.dart';
 import 'package:inventory_app/data/database/app_database.dart';
 import 'package:inventory_app/features/inventory/viewmodels/category_list_notifier.dart';
 import 'package:inventory_app/l10n/app_localizations.dart';
@@ -135,12 +136,12 @@ class _CategoryFormDialogState extends ConsumerState<CategoryFormDialog> {
     } on ValidationException catch (e) {
       setState(() {
         _isBusy = false;
-        _errorMessage = e.message;
+        _errorMessage = localizeAppException(e, l10n);
       });
-    } on AppException catch (_) {
+    } on AppException catch (e) {
       setState(() {
         _isBusy = false;
-        _errorMessage = l10n.errorDatabase;
+        _errorMessage = localizeAppException(e, l10n);
       });
     }
   }

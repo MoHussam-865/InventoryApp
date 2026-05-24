@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:inventory_app/core/error/app_exception.dart';
+import 'package:inventory_app/core/error/app_exception_localization.dart';
 import 'package:inventory_app/data/database/app_database.dart';
 import 'package:inventory_app/features/inventory/viewmodels/category_list_notifier.dart';
 import 'package:inventory_app/features/inventory/viewmodels/product_list_notifier.dart';
@@ -48,17 +49,20 @@ class CategoryTreePanel extends ConsumerWidget {
               final roots = categories
                   .where((c) => c.parentId == null)
                   .toList();
-              return ListView(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                children: roots
-                    .map(
-                      (root) => _CategorySubtree(
-                        category: root,
-                        allCategories: categories,
-                        depth: 0,
-                      ),
-                    )
-                    .toList(),
+              return Scrollbar(
+                thumbVisibility: true,
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  children: roots
+                      .map(
+                        (root) => _CategorySubtree(
+                          category: root,
+                          allCategories: categories,
+                          depth: 0,
+                        ),
+                      )
+                      .toList(),
+                ),
               );
             },
           ),
@@ -79,7 +83,7 @@ class CategoryTreePanel extends ConsumerWidget {
   }
 
   static String _mapError(Object err, AppLocalizations l10n) {
-    if (err is DatabaseException) return l10n.errorDatabase;
+    if (err is AppException) return localizeAppException(err, l10n);
     return l10n.errorUnexpected;
   }
 }
@@ -210,10 +214,11 @@ class _CategoryTile extends ConsumerWidget {
 
     return Material(
       color: isSelected
-          ? colorScheme.primaryContainer.withAlpha(180)
+          ? colorScheme.primaryContainer.withValues(alpha: 0.45)
           : Colors.transparent,
       child: InkWell(
         onTap: onTap,
+        hoverColor: colorScheme.onSurface.withValues(alpha: 0.03),
         child: Padding(
           padding: EdgeInsetsDirectional.only(
             start: 12.0 + depth * 16.0,
@@ -223,22 +228,15 @@ class _CategoryTile extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              Icon(
-                hasChildren ? Icons.folder : Icons.folder_open,
-                size: 18,
-                color: isArchived
-                    ? colorScheme.onSurface.withAlpha(90)
-                    : colorScheme.primary,
-              ),
-              const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   category.name,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: isArchived
-                        ? colorScheme.onSurface.withAlpha(90)
+                        ? colorScheme.onSurface.withValues(alpha: 0.55)
                         : null,
                     fontStyle: isArchived ? FontStyle.italic : null,
+                    fontWeight: hasChildren ? FontWeight.w600 : FontWeight.w400,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -249,26 +247,6 @@ class _CategoryTile extends ConsumerWidget {
                 _CategoryActions(category: category),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ArchivedChip extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Text(
-        l10n.archivedBadge,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: Theme.of(context).colorScheme.onErrorContainer,
         ),
       ),
     );
@@ -288,7 +266,13 @@ class _CategoryRestoreButton extends ConsumerWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _ArchivedChip(),
+        Text(
+          l10n.archivedBadge,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Theme.of(context).colorScheme.outline,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
         Tooltip(
           message: l10n.actionRestore,
           child: IconButton(
@@ -314,7 +298,7 @@ class _CategoryRestoreButton extends ConsumerWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(e.message),
+            content: Text(localizeAppException(e, l10n)),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -381,9 +365,9 @@ class _CategoryActions extends ConsumerWidget {
     try {
       await notifier.softDelete(category.id);
     } on ValidationException catch (e) {
-      if (context.mounted) _showError(context, e.message);
-    } on AppException catch (_) {
-      if (context.mounted) _showError(context, l10n.errorDatabase);
+      if (context.mounted) _showError(context, localizeAppException(e, l10n));
+    } on AppException catch (e) {
+      if (context.mounted) _showError(context, localizeAppException(e, l10n));
     }
   }
 

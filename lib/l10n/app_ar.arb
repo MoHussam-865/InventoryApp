@@ -49,6 +49,9 @@
   "validationRequired": "هذا الحقل مطلوب.",
   "validationPositiveNumber": "يجب أن يكون أكبر من الصفر.",
   "validationNonNegative": "يجب أن يكون 0 أو أكثر.",
+  "validationCategoryHasSubcategories": "لا يمكن أرشفة فئة تحتوي على فئات فرعية نشطة. قم بأرشفتها أو نقلها أولًا.",
+  "validationCategoryHasProducts": "لا يمكن أرشفة فئة تحتوي على منتجات نشطة. قم بأرشفتها أو نقلها أولًا.",
+  "validationCartNotEmpty": "لا يمكن إتمام البيع بعربة فارغة.",
 
   "currencySymbol": "ر.س",
   "posSearchHint": "ابحث عن منتجات...",

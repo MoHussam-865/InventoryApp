@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:inventory_app/core/error/app_exception_localization.dart';
 import 'package:inventory_app/features/pos/viewmodels/cart_item.dart';
 import 'package:inventory_app/features/pos/viewmodels/pos_notifier.dart';
 import 'package:inventory_app/l10n/app_localizations.dart';
@@ -61,8 +62,9 @@ class _CartPanelState extends ConsumerState<CartPanel> {
                 children: [
                   Text(
                     l10n.posCartTitle,
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.bold),
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   if (!posState.isEmpty)
                     TextButton.icon(
@@ -76,37 +78,59 @@ class _CartPanelState extends ConsumerState<CartPanel> {
             const Divider(height: 1),
 
             // ── Success banner ────────────────────────────────────────────
-            if (posState.lastInvoiceId != null)
-              _SuccessBanner(
-                invoiceId: posState.lastInvoiceId!,
-                onDismiss: notifier.acknowledgeSuccess,
-              ),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 180),
+              child: posState.lastInvoiceId != null
+                  ? _SuccessBanner(
+                      key: ValueKey('success-${posState.lastInvoiceId}'),
+                      invoiceId: posState.lastInvoiceId!,
+                      onDismiss: notifier.acknowledgeSuccess,
+                    )
+                  : const SizedBox.shrink(),
+            ),
 
             // ── Error banner ─────────────────────────────────────────────
-            if (posState.error != null)
-              _ErrorBanner(
-                message: posState.error!,
-                onDismiss: notifier.clearError,
-              ),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 180),
+              child: posState.error != null
+                  ? _ErrorBanner(
+                      key: ValueKey('error-${posState.error}'),
+                      message:
+                          localizeErrorCode(posState.error!, l10n) ??
+                          posState.error!,
+                      onDismiss: notifier.clearError,
+                    )
+                  : const SizedBox.shrink(),
+            ),
 
             // ── Cart items ────────────────────────────────────────────────
             Expanded(
-              child: posState.isEmpty && posState.lastInvoiceId == null
-                  ? Center(
-                      child: Text(
-                        l10n.posCartEmpty,
-                        style: theme.textTheme.bodyMedium
-                            ?.copyWith(color: theme.colorScheme.outline),
-                        textAlign: TextAlign.center,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 220),
+                child: posState.isEmpty && posState.lastInvoiceId == null
+                    ? Center(
+                        key: const ValueKey('cart-empty'),
+                        child: Text(
+                          l10n.posCartEmpty,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.outline,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      )
+                    : Scrollbar(
+                        key: ValueKey('cart-list-${posState.cartItems.length}'),
+                        thumbVisibility: true,
+                        child: ListView.separated(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          itemCount: posState.cartItems.length,
+                          separatorBuilder: (_, index) =>
+                              const Divider(height: 1),
+                          itemBuilder: (_, index) =>
+                              _CartItemRow(item: posState.cartItems[index]),
+                        ),
                       ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      itemCount: posState.cartItems.length,
-                      separatorBuilder: (_, _) => const Divider(height: 1),
-                      itemBuilder: (_, index) =>
-                          _CartItemRow(item: posState.cartItems[index]),
-                    ),
+              ),
             ),
 
             // ── Footer: client name + total + checkout ────────────────────
@@ -124,8 +148,10 @@ class _CartPanelState extends ConsumerState<CartPanel> {
                 ),
               ),
               Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -133,11 +159,17 @@ class _CartPanelState extends ConsumerState<CartPanel> {
                       l10n.posTotalLabel,
                       style: theme.textTheme.titleMedium,
                     ),
-                    Text(
-                      '${l10n.currencySymbol}${posState.total.toStringAsFixed(2)}',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: theme.colorScheme.primary,
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 180),
+                      child: Text(
+                        key: ValueKey(
+                          'total-${posState.total.toStringAsFixed(2)}',
+                        ),
+                        '${l10n.currencySymbol}${posState.total.toStringAsFixed(2)}',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: theme.colorScheme.primary,
+                        ),
                       ),
                     ),
                   ],
@@ -160,8 +192,8 @@ class _CartPanelState extends ConsumerState<CartPanel> {
                   onPressed: posState.isEmpty || posState.isCheckingOut
                       ? null
                       : () => notifier.checkout(
-                            clientName: _clientNameController.text,
-                          ),
+                          clientName: _clientNameController.text,
+                        ),
                 ),
               ),
             ],
@@ -174,90 +206,108 @@ class _CartPanelState extends ConsumerState<CartPanel> {
 
 // ── Cart item row ─────────────────────────────────────────────────────────────
 
-class _CartItemRow extends ConsumerWidget {
+class _CartItemRow extends ConsumerStatefulWidget {
   const _CartItemRow({required this.item});
 
   final CartItem item;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_CartItemRow> createState() => _CartItemRowState();
+}
+
+class _CartItemRowState extends ConsumerState<_CartItemRow> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final notifier = ref.read(posNotifierProvider.notifier);
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      child: Row(
-        children: [
-          // Product name + unit price
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 140),
+        curve: Curves.easeOut,
+        color: _isHovered
+            ? theme.colorScheme.onSurface.withValues(alpha: 0.03)
+            : Colors.transparent,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          children: [
+            // Product name + unit price
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    widget.item.productName,
+                    style: theme.textTheme.bodyMedium,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    '${l10n.currencySymbol}${widget.item.unitPrice.toStringAsFixed(2)}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.outline,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // Quantity stepper
+            Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  item.productName,
-                  style: theme.textTheme.bodyMedium,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                IconButton(
+                  icon: const Icon(Icons.remove, size: 18),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => notifier.updateQuantity(
+                    widget.item.productId,
+                    widget.item.quantity - 1,
+                  ),
                 ),
-                Text(
-                  '${l10n.currencySymbol}${item.unitPrice.toStringAsFixed(2)}',
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.outline),
+                SizedBox(
+                  width: 28,
+                  child: Text(
+                    '${widget.item.quantity}',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.add, size: 18),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: widget.item.quantity >= widget.item.availableStock
+                      ? null
+                      : () => notifier.updateQuantity(
+                          widget.item.productId,
+                          widget.item.quantity + 1,
+                        ),
                 ),
               ],
             ),
-          ),
-          // Quantity stepper
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconButton(
-                icon: const Icon(Icons.remove, size: 18),
-                visualDensity: VisualDensity.compact,
-                onPressed: () => notifier.updateQuantity(
-                  item.productId,
-                  item.quantity - 1,
-                ),
+            // Sub-total
+            SizedBox(
+              width: 72,
+              child: Text(
+                '${l10n.currencySymbol}${widget.item.subTotal.toStringAsFixed(2)}',
+                textAlign: TextAlign.end,
+                style: theme.textTheme.bodyMedium,
               ),
-              SizedBox(
-                width: 28,
-                child: Text(
-                  '${item.quantity}',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium
-                      ?.copyWith(fontWeight: FontWeight.bold),
-                ),
-              ),
-              IconButton(
-                icon: const Icon(Icons.add, size: 18),
-                visualDensity: VisualDensity.compact,
-                onPressed: item.quantity >= item.availableStock
-                    ? null
-                    : () => notifier.updateQuantity(
-                          item.productId,
-                          item.quantity + 1,
-                        ),
-              ),
-            ],
-          ),
-          // Sub-total
-          SizedBox(
-            width: 72,
-            child: Text(
-              '${l10n.currencySymbol}${item.subTotal.toStringAsFixed(2)}',
-              textAlign: TextAlign.end,
-              style: theme.textTheme.bodyMedium,
             ),
-          ),
-          // Remove button
-          IconButton(
-            icon: Icon(Icons.close, size: 18, color: theme.colorScheme.error),
-            visualDensity: VisualDensity.compact,
-            tooltip: l10n.actionCancel,
-            onPressed: () => notifier.removeFromCart(item.productId),
-          ),
-        ],
+            // Remove button
+            IconButton(
+              icon: Icon(Icons.close, size: 18, color: theme.colorScheme.error),
+              visualDensity: VisualDensity.compact,
+              tooltip: l10n.actionCancel,
+              onPressed: () => notifier.removeFromCart(widget.item.productId),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -266,7 +316,11 @@ class _CartItemRow extends ConsumerWidget {
 // ── Banners ───────────────────────────────────────────────────────────────────
 
 class _SuccessBanner extends StatelessWidget {
-  const _SuccessBanner({required this.invoiceId, required this.onDismiss});
+  const _SuccessBanner({
+    super.key,
+    required this.invoiceId,
+    required this.onDismiss,
+  });
 
   final int invoiceId;
   final VoidCallback onDismiss;
@@ -281,8 +335,10 @@ class _SuccessBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          Icon(Icons.check_circle_outline,
-              color: theme.colorScheme.onPrimaryContainer),
+          Icon(
+            Icons.check_circle_outline,
+            color: theme.colorScheme.onPrimaryContainer,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -291,8 +347,11 @@ class _SuccessBanner extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: Icon(Icons.close,
-                size: 18, color: theme.colorScheme.onPrimaryContainer),
+            icon: Icon(
+              Icons.close,
+              size: 18,
+              color: theme.colorScheme.onPrimaryContainer,
+            ),
             visualDensity: VisualDensity.compact,
             onPressed: onDismiss,
           ),
@@ -303,7 +362,11 @@ class _SuccessBanner extends StatelessWidget {
 }
 
 class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({required this.message, required this.onDismiss});
+  const _ErrorBanner({
+    super.key,
+    required this.message,
+    required this.onDismiss,
+  });
 
   final String message;
   final VoidCallback onDismiss;
@@ -317,8 +380,7 @@ class _ErrorBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          Icon(Icons.error_outline,
-              color: theme.colorScheme.onErrorContainer),
+          Icon(Icons.error_outline, color: theme.colorScheme.onErrorContainer),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -327,8 +389,11 @@ class _ErrorBanner extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: Icon(Icons.close,
-                size: 18, color: theme.colorScheme.onErrorContainer),
+            icon: Icon(
+              Icons.close,
+              size: 18,
+              color: theme.colorScheme.onErrorContainer,
+            ),
             visualDensity: VisualDensity.compact,
             onPressed: onDismiss,
           ),
