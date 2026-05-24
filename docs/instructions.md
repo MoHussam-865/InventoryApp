@@ -15,8 +15,8 @@ The app must support multiple languages from day one.
 * **ARB Files:** All user-facing strings must be extracted to `.arb` files (e.g., `app_en.arb`, `app_ar.arb`).
 * **Implementation:** Use the official `flutter_localizations` and `intl` packages. Call strings using the generated localization delegate (e.g., `AppLocalizations.of(context)!.myString`).
 
-## 3. Testing Requirements
-Code is not considered complete without tests. When creating new features, generate the accompanying tests:
+## 3. Testing Requirements (MANDATORY)
+Code is NEVER considered complete without tests. You MUST generate or update tests for every new feature, modification, or bug fix you write:
 * **Unit Tests:** Write unit tests for all Repositories, ViewModels (Notifiers), and utility functions. Mock database calls using tools like `mockito` or by using an in-memory SQLite database for Drift.
 * **Widget Tests:** Write widget tests for complex UI components to verify that they render correctly and respond properly to user interactions (taps, text input).
 
@@ -33,3 +33,10 @@ Code is not considered complete without tests. When creating new features, gener
 ## 6. Desktop Specifics
 * **Responsive Layouts:** Even though this is a desktop app, windows can be resized. Ensure layouts use `Expanded`, `Flexible`, or `LayoutBuilder` to prevent overflow errors when the window is scaled down.
 * **Keyboard Shortcuts:** Where applicable (like in the POS screen), implement keyboard shortcuts for faster navigation and data entry.
+
+## 7. Workflow & Git Commits
+Whenever you finish generating code for a task, you must provide a ready-to-use Git commit message for me to review.
+* **CRITICAL:** Do NOT execute any `git` commands yourself. You are strictly forbidden from committing code. Only provide the text.
+* **Provide a Summary:** Briefly list the files created, modified, or deleted.
+* **Provide the Commit Message:** Output a code block containing a formatted Git commit command for me to copy and run. Use the Conventional Commits format (e.g., `feat:`, `fix:`, `refactor:`, `test:`, `chore:`). 
+  
