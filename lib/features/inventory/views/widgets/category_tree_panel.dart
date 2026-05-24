@@ -244,10 +244,7 @@ class _CategoryTile extends ConsumerWidget {
                 ),
               ),
               if (isArchived)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 4),
-                  child: _ArchivedChip(),
-                )
+                _CategoryRestoreButton(category: category)
               else
                 _CategoryActions(category: category),
             ],
@@ -275,6 +272,54 @@ class _ArchivedChip extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Shows the archived chip alongside a restore button for archived categories.
+class _CategoryRestoreButton extends ConsumerWidget {
+  const _CategoryRestoreButton({required this.category});
+
+  final Category category;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _ArchivedChip(),
+        Tooltip(
+          message: l10n.actionRestore,
+          child: IconButton(
+            icon: const Icon(Icons.unarchive_outlined, size: 16),
+            visualDensity: VisualDensity.compact,
+            onPressed: () => _restore(context, ref, l10n),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _restore(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) async {
+    try {
+      await ref
+          .read(categoryListNotifierProvider.notifier)
+          .restore(category.id);
+    } on AppException catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.message),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    }
   }
 }
 

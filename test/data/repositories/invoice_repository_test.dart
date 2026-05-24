@@ -198,4 +198,76 @@ void main() {
       expect(all.length, 1);
     });
   });
+
+  // ── History integrity ─────────────────────────────────────────────────────
+
+  group('history integrity', () {
+    test(
+      'invoice item retains product name snapshot after product is renamed',
+      () async {
+        final productId = await seedProduct(
+          name: 'Original Name',
+          price: 10.0,
+          stock: 5,
+        );
+        final product = await productRepo.fetchById(productId);
+
+        final invoice = await invoiceRepo.checkout(
+          items: [
+            NewInvoiceItem(
+              productId: productId,
+              productName: product!.name,
+              unitPrice: product.price,
+              quantity: 1,
+            ),
+          ],
+        );
+
+        // Rename the product after the invoice was created.
+        await productRepo.updateProduct(
+          id: productId,
+          name: 'Renamed Product',
+          price: 99.0,
+          stockQuantity: 5,
+        );
+
+        // The stored invoice item must still show the original snapshot values.
+        final items = await invoiceRepo.fetchItems(invoice.id);
+        expect(items.first.productName, equals('Original Name'));
+        expect(items.first.unitPrice, closeTo(10.0, 0.001));
+      },
+    );
+
+    test(
+      'invoice item retains product name snapshot after product is soft-deleted',
+      () async {
+        final productId = await seedProduct(
+          name: 'Perishable Item',
+          price: 5.0,
+          stock: 10,
+        );
+        final product = await productRepo.fetchById(productId);
+
+        final invoice = await invoiceRepo.checkout(
+          items: [
+            NewInvoiceItem(
+              productId: productId,
+              productName: product!.name,
+              unitPrice: product.price,
+              quantity: 2,
+            ),
+          ],
+        );
+
+        // Soft-delete the product after the invoice was created.
+        await productRepo.softDelete(productId);
+
+        // The invoice line item must be unaffected by the soft-delete.
+        final items = await invoiceRepo.fetchItems(invoice.id);
+        expect(items.first.productName, equals('Perishable Item'));
+        expect(items.first.quantity, equals(2));
+        expect(items.first.subTotal, closeTo(10.0, 0.001));
+      },
+    );
+  });
 }

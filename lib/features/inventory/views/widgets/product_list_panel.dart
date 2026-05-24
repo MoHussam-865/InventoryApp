@@ -65,7 +65,7 @@ class ProductListPanel extends ConsumerWidget {
                   horizontal: 12,
                 ),
                 itemCount: products.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 6),
+                separatorBuilder: (_, _) => const SizedBox(height: 6),
                 itemBuilder: (_, index) =>
                     _ProductTile(product: products[index]),
               );

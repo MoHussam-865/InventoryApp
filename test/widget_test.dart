@@ -5,12 +5,33 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:inventory_app/app.dart';
 import 'package:inventory_app/data/database/app_database.dart';
 import 'package:inventory_app/data/providers/database_providers.dart';
+import 'package:inventory_app/features/inventory/viewmodels/category_list_notifier.dart';
+import 'package:inventory_app/features/inventory/viewmodels/product_list_notifier.dart';
+import 'package:inventory_app/features/invoices/viewmodels/invoice_list_notifier.dart';
+import 'package:inventory_app/features/pos/viewmodels/pos_notifier.dart';
+
+// ---------------------------------------------------------------------------
+// Fake notifiers: return static empty data and never open a Drift stream,
+// so Drift's StreamQueryStore.markAsClosed timer is never scheduled during
+// ProviderContainer disposal.
+// ---------------------------------------------------------------------------
+
+class _FakeProductListNotifier extends ProductListNotifier {
+  @override
+  Future<List<Product>> build() async => const [];
+}
+
+class _FakeCategoryListNotifier extends CategoryListNotifier {
+  @override
+  Future<List<Category>> build() async => const [];
+}
+
+class _FakeInvoiceListNotifier extends InvoiceListNotifier {
+  @override
+  Future<List<Invoice>> build() async => const [];
+}
 
 void main() {
-  // Pump helper: uses an in-memory SQLite database so Drift's change-detection
-  // uses synchronous hooks rather than Timer.periodic polling.  Without this
-  // override, pumpAndSettle never settles (file-based SQLite keeps rescheduling
-  // timers) and pump(Duration) leaves pending timers, failing the assertion.
   Future<void> pumpApp(WidgetTester tester) async {
     final db = AppDatabase.forTesting(
       NativeDatabase.memory(
@@ -21,7 +42,21 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          // Override every Drift-stream-backed provider so no live QueryStream
+          // is opened during the test, preventing the !timersPending assertion.
+          productListNotifierProvider.overrideWith(
+            () => _FakeProductListNotifier(),
+          ),
+          categoryListNotifierProvider.overrideWith(
+            () => _FakeCategoryListNotifier(),
+          ),
+          posProductsProvider.overrideWith((ref) => Stream.value([])),
+          invoiceListNotifierProvider.overrideWith(
+            () => _FakeInvoiceListNotifier(),
+          ),
+        ],
         child: const InventoryApp(),
       ),
     );
@@ -60,3 +95,4 @@ void main() {
     expect(rail.selectedIndex, 1);
   });
 }
+

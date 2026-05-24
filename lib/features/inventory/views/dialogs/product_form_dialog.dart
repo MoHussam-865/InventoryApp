@@ -151,7 +151,7 @@ class _ProductFormDialogState extends ConsumerState<ProductFormDialog> {
               const SizedBox(height: 12),
               // Category picker
               DropdownButtonFormField<int?>(
-                value: _selectedCategoryId,
+                initialValue: _selectedCategoryId,
                 decoration: InputDecoration(
                   labelText: l10n.productCategoryLabel,
                   hintText: l10n.selectCategoryHint,

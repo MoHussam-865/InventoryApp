@@ -112,6 +112,7 @@ void main() {
       final original = products.firstWhere((p) => p.name == 'Original');
 
       await notifier.updateProduct(
+        id: original.id,
         name: 'Updated',
         price: 7.50,
         stockQuantity: 20,
@@ -128,7 +129,7 @@ void main() {
       final notifier = container.read(productListNotifierProvider.notifier);
       await expectLater(
         () =>
-            notifier.updateProduct(name: 'Ghost', price: 1.0, stockQuantity: 0),
+            notifier.updateProduct(id: 9999, name: 'Ghost', price: 1.0, stockQuantity: 0),
         throwsA(isA<NotFoundException>()),
       );
     });
@@ -221,7 +222,7 @@ void main() {
       // Ensure no filter is active.
       container.read(selectedCategoryIdProvider.notifier).state = null;
 
-      final all = await container.read(productListNotifierProvider.future);
+      final all = await readProducts();
       expect(all.length, greaterThanOrEqualTo(2));
     });
   });
